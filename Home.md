@@ -9,7 +9,7 @@ Unlike the official Thrift version, there is no compiler or Thrift IDL definitio
 * [Communicating with a server](Communicating with a server)
 * [Supported Thrift types and their mappings](Thrift types and their mappings)
 * [Using value converters](Value converters)
-* [The Thrift# Extensions assembly](Thrift# Extensions)
+* [The Thrift# Extensions assembly](ThriftSharp Extensions)
 * [Full usage example](Usage example)
 
 ## Release notes
