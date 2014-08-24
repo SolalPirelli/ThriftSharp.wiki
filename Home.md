@@ -3,15 +3,6 @@ It's a Portable Class Library supporting .NET 4, Silverlight 5, Windows Phone 8 
 
 Unlike the official Thrift version, there is no compiler or Thrift IDL definition. Everything is done with attributes. While this is a bit less efficient since attributes have to be parsed at run-time, advantages include less code, complete control over the code (e.g. names of structs and fields) and advanced features such as converters (e.g. a field of type DateTime can be serialized and deserialized as an Unix timestamp).
 
-## Documentation index
-
-* [Declaring Thrift types](Declaring Thrift types)
-* [Communicating with a server](Communicating with a server)
-* [Supported Thrift types and their mappings](Thrift types and their mappings)
-* [Using value converters](Value converters)
-* [The Thrift# Extensions assembly](ThriftSharp Extensions)
-* [Full usage example](Usage example)
-
 ## Release notes
 
 **2.0**
