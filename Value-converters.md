@@ -13,11 +13,14 @@ This example will serialize and deserialize the `DateTime` object as an Unix tim
 
 ## Available converters
 
-| **Converter name**        | **From type** | **To type**       | **Description**            |
-|---------------------------|---------------|-------------------|----------------------------|
-| ThriftUnixDateConverter   | i32           | `System.DateTime` | 32-bit Unix timestamp.     |
-| ThriftUnixDate64Converter | i64           | `System.DateTime` | Same as above, in 64 bits. |
-| ThriftJavaDateConverter   | i64           | `System.DateTime` | 64-bit Java timestamp.     |
+| **Converter name**                | **From type** | **To type**             | **Description**            |
+|-----------------------------------|---------------|-------------------------|----------------------------|
+| ThriftUnixDateConverter           | i32           | `System.DateTime`       | 32-bit Unix timestamp.     |
+| ThriftUnixDate64Converter         | i64           | `System.DateTime`       | Same as above, in 64 bits. |
+| ThriftJavaDateConverter           | i64           | `System.DateTime`       | 64-bit Java timestamp.     |
+| ThriftUnixDateOffsetConverter     | i32           | `System.DateTimeOffset` | 32-bit Unix timestamp.     |
+| ThriftUnixLongDateOffsetConverter | i64           | `System.DateTimeOffset` | Same as above, in 64 bits. |
+| ThriftJavaDateOffsetConverter     | i64           | `System.DateTimeOffset` | 64-bit Java timestamp.     |
 
 ## Implementing your own converter
 
