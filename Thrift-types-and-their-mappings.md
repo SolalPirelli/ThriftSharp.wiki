@@ -11,7 +11,7 @@
 | string          | `System.String`  | `string`    |
 | binary          | `System.SByte[]` | `sbyte[]`   |
 
-*N.B.: The Thrift *byte* and *binary* types are signed.*
+N.B.: The Thrift *byte* and *binary* types are signed.
 
 # Collection types
 
