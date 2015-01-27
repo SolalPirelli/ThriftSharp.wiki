@@ -24,7 +24,7 @@ Implement the `ThriftServiceImplementation<T>` interface, where `T` is the inter
 public interface IDirectoryService
 {
     [ThriftMethod( "contains" )]
-    Task<string> ContainsAsync( [ThriftParameter( 1, "name" )] string name );
+    Task<bool> ContainsAsync( [ThriftParameter( 1, "name" )] string name );
 
     [ThriftMethod( "search" )]
     Task<Person[]> SearchAsync( [ThriftParameter( 1, "name" )] string name );
@@ -35,9 +35,9 @@ public sealed class DirectoryService : ThriftServiceImplementation<IDirectorySer
 {
     public DirectoryService( ThriftCommunication comm ) : base( comm ) { }
 
-    public Task<string> ContainsAsync( string name )
+    public Task<bool> ContainsAsync( string name )
     {
-        return CallAsync<string, string>( x => x.ContainsAsync, name );
+        return CallAsync<string, bool>( x => x.ContainsAsync, name );
     }
 
     public Task<Person[]> SearchAsync( string name )
@@ -49,7 +49,7 @@ public sealed class DirectoryService : ThriftServiceImplementation<IDirectorySer
 
 If possible (<= 4 arguments), use one of the overloads taking an expression as the first argument; hard-coded names should be avoided.
 
-Once you have a `ThriftCommunication` object and a service implementation, you're ready to go:
+Once you have a `ThriftCommunication` object and a service implementation, you're good to go:
 
 ```csharp
 var svc = new DirectoryService( comm );
