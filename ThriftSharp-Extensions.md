@@ -10,7 +10,7 @@ Writing a `ThriftServiceImplementation<T>` is fairly boring, and only contains b
 public interface IDirectoryService
 {
     [ThriftMethod( "contains" )]
-    Task<string> ContainsAsync( [ThriftParameter( 1, "name" )] string name );
+    Task<bool> ContainsAsync( [ThriftParameter( 1, "name" )] string name );
 }
 
 // somewhere in a method
