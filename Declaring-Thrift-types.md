@@ -5,11 +5,10 @@
 public sealed class Person
 {
     [ThriftField( 1, true, "name" )]
-    public string Name { get; private set; }
+    public string Name { get; set; }
 
-    [ThriftField( 2, false, "age" )]
-    [ThriftDefaultValue( 18 )]
-    public int Age { get; private set; }
+    [ThriftField( 2, false, "age", DefaultValue = 18 )]
+    public int Age { get; set; }
 }
 ```
 
@@ -23,8 +22,6 @@ struct Person {
 ```
 
 Properties not marked with the `ThriftField` attribute are ignored.
-
-The `ThriftDefaultValue` attribute is obviously optional.
 
 # Enums
 
@@ -75,8 +72,8 @@ Exceptions are declared in the same way as structs:
 [ThriftStruct( "NoPictureFound" )]
 public sealed class NoPictureFoundException : Exception
 {
-    [ThriftField( 1, true, "message" )]
-    public new string Message { get; private set; }
+    [ThriftField( 1, true, "error" )]
+    public string Error { get; set; }
 }
 ```
 
@@ -96,7 +93,7 @@ The above two declarations are equivalent to the following Thrift IDL:
 
 ```csharp
 exception NoPictureFound {
-    1: required string message;
+    1: required string error;
 }
 
 service PictureService {
