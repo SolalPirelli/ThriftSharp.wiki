@@ -32,8 +32,7 @@ public sealed class FeedItem
     [ThriftField( 2, true, "title" )]
     public string Title { get; set; }
 
-    [ThriftField( 3, true, "date" )]
-    [ThriftConverter( typeof( ThriftJavaDateConverter ) )]
+    [ThriftField( 3, true, "date", Converter = typeof( ThriftJavaDateConverter ) )]
     public DateTime Date { get; set; }
 
     [ThriftField( 4, false, "title" )]
