@@ -3,7 +3,7 @@
 To communicate with a server, the first step is to declare how the communication will take place.
 
 Thrift supports quite a lot of protocols (binary, compact, JSON, and so on) and transports (HTTP, socket, framed, ...).  
-For now Thrift# only supports the binary protocol and the HTTP transport.
+For now Thrift# only supports the binary protocol over HTTP transport.
 
 Create a `ThriftCommunication` object like so:
 
