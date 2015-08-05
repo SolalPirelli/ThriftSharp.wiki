@@ -21,7 +21,7 @@ N.B.: The Thrift *byte* and *binary* types are signed.
 | set<T>          | `ISet<T>`            |
 | map<K, V>       | `IDictionary<K, V>`  |
 
-You can use any subtype of the collection interfaces, as long as it has a parameterless constructor.
+You can use any concrete implementation of the collection interfaces, as long as it has a parameterless constructor.
 
 # Complex types
 
