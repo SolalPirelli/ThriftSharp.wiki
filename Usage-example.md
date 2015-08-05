@@ -75,7 +75,7 @@ var service = ThriftProxy.Create<INewsService>( comm );
 var feeds = await service.GetFeedsAsync( "en" );
 ```
 
-On other clients, e.g. Windows Phone 8, some more boilerplate is necessary:
+On other clients, e.g. Windows Phone 8.1, some more boilerplate is necessary:
 
 ```csharp
 public class NewsService : ThriftServiceImplementation<INewsService>, INewsService
