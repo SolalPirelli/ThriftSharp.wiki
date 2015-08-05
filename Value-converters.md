@@ -21,7 +21,7 @@ public DateTime Date { get; set; }
 | ThriftUnixLongDateOffsetConverter | i64           | `DateTimeOffset` | 64-bit Unix timestamp |
 | ThriftJavaDateOffsetConverter     | i64           | `DateTimeOffset` | 64-bit Java timestamp |
 
-*N.B.: An Unix timestamp is the number of seconds from `01.01.1970 00:00:00 UTC`. A Java timestamp is the same with milliseconds.`
+*N.B.: An Unix timestamp is the number of seconds from `01.01.1970 00:00:00 UTC`. A Java timestamp is the same with milliseconds.*
 
 ## Implementing your own converter
 
