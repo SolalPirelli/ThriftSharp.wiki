@@ -61,7 +61,7 @@ public interface INewsService
 }
 ```
 
-On the full .NET framework, nothing more is needed. The client code simply creates a `ThriftCommunication` object and a proxy instance for the service, thanks to the `ThriftSharp.Extensions` assembly:
+The client code simply creates a `ThriftCommunication` object and a proxy instance for the service:
 
 
 ```csharp
@@ -71,33 +71,6 @@ var comm = ThriftCommunication.Binary()
                               .OverHttp( "http://example.org:1234/news" );
 
 var service = ThriftProxy.Create<INewsService>( comm );
-
-var feeds = await service.GetFeedsAsync( "en" );
-```
-
-On other clients, e.g. Windows Phone 8.1, some more boilerplate is necessary:
-
-```csharp
-public class NewsService : ThriftServiceImplementation<INewsService>, INewsService
-{
-    public NewsService( ThriftCommunication comm ) : base( comm ) { }
-
-    public Task<Feed[]> GetFeedsAsync( string language )
-    {
-        return CallAsync<string, Feed[]>( x => x.GetFeedsAsync, language );
-    }
-}
-```
-
-That class can then be used in place of the proxy instance:
-
-```csharp
-// somewhere in an async method
-
-var comm = ThriftCommunication.Binary()
-                              .OverHttp( "http://example.org:1234/news" );
-
-var service = new NewsService( comm );
 
 var feeds = await service.GetFeedsAsync( "en" );
 ```
