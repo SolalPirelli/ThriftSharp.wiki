@@ -12,11 +12,9 @@ var comm = ThriftCommunication.Binary()
                               .OverHttp( "http://example.org:1234/thrift" );
 ```
 
-# Creating a service implementation
+# Creating a service proxy
 
-(if you are using the full .NET framework, check out the [Thrift# Extensions assembly](Thrift# Extensions), which provides a much simpler and better way of doing this)
-
-Implement the `ThriftServiceImplementation<T>` interface, where `T` is the interface representing your Thrift service. Its constructor takes a `ThriftCommunication` object. Methods should simply call the appropriate `CallAsync` overload:
+Simply call the `ThriftProxy.Create<T>` method with a `ThriftCommunication` object, like this:
 
 ```csharp
 // Service definition
@@ -25,34 +23,12 @@ public interface IDirectoryService
 {
     [ThriftMethod( "contains" )]
     Task<bool> ContainsAsync( [ThriftParameter( 1, "name" )] string name );
-
-    [ThriftMethod( "search" )]
-    Task<Person[]> SearchAsync( [ThriftParameter( 1, "name" )] string name );
 }
 
-// Implementation
-public sealed class DirectoryService : ThriftServiceImplementation<IDirectoryService>, IDirectoryService
-{
-    public DirectoryService( ThriftCommunication comm ) : base( comm ) { }
-
-    public Task<bool> ContainsAsync( string name )
-    {
-        return CallAsync<string, bool>( x => x.ContainsAsync, name );
-    }
-
-    public Task<Person[]> SearchAsync( string name )
-    {
-        return CallAsync<string, Person[]>( x => x.SearchAsync, name );
-    }
-}
-```
-
-If possible (<= 4 arguments), use one of the overloads taking an expression as the first argument; hard-coded names should be avoided.
-
-Once you have a `ThriftCommunication` object and a service implementation, you're good to go:
-
-```csharp
-var svc = new DirectoryService( comm );
+// somewhere in a method
+var comm = ThriftCommunication.Binary()
+                              .OverHttp( "http://example.org:1234/thrift" );
+var svc = ThriftProxy.Create<IDirectoryService>( comm );
 // Example:
-bool contains = await comm.ContainsAsync( "John" );
+bool contains = await svc.ContainsAsync( "John" );
 ```
