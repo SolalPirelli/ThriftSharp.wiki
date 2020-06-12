@@ -85,7 +85,7 @@ public interface IPictureService
 {
     [ThriftMethod( "getPictureUrl" )]
     [ThriftThrows( 1, "npf", typeof( NoPictureFoundException ) )]
-    string GetPictureUrl( [ThriftParameter( 1, "p" )] Person person );
+    Task<string> GetPictureUrlAsync( [ThriftParameter( 1, "p" )] Person person );
 }
 ```
 
