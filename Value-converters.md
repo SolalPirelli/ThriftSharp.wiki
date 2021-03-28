@@ -1,6 +1,6 @@
 Thrift doesn't have many primitive types, which means some types of data have to be transmitted in less-than-ideal ways. However, it doesn't have to stay that way after transmission.
 
-Enter value converters. They allows you to implement a converter from a Thrift type to another type. 
+Enter value converters. They allow you to implement a converter from a Thrift type to another type. 
 
 These converters can be applied to struct fields, method return types, method parameters and method exceptions using the `Converter` named parameter like so:
 
